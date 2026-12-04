@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Текущие координаты</title>
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 18px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .coords-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .coord-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #1e293b;
+      border: 1px solid #334155;
+    }
+    .coord-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .coord-axis {
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .coord-name {
+      font-size: 12px;
+      color: #94a3b8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .coord-val {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #4ade80;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .empty {
+      color: #64748b;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Текущие координаты</h2>
+  <div id="coords" class="coords-list"><div class="empty">Нет данных</div></div>
+  <script>
+    let polling = false;
+    async function poll() {
+      if (polling) return;
+      polling = true;
+      const box = document.getElementById('coords');
+      try {
+        let position;
+        let axesList = [];
+        if (window.opener && !window.opener.closed) {
+          position = window.opener.AppState?.position;
+          axesList = window.opener.AppState?.config?.axes || [];
+        } else {
+          const response = await fetch('/api/position', { cache: 'no-store' });
+          const data = await response.json();
+          position = response.ok && data.ok && !data.stale ? data.position : {};
+        }
+        const names = Object.fromEntries(axesList.map(a => [a.letter, a.name]));
+        box.replaceChildren();
+        for (const [axis, value] of Object.entries(position || {})) {
+          const card = document.createElement('div');
+          card.className = 'coord-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'coord-meta';
+          const axEl = document.createElement('div');
+          axEl.className = 'coord-axis';
+          axEl.textContent = axis;
+          meta.appendChild(axEl);
+          if (names[axis]) {
+            const nameEl = document.createElement('div');
+            nameEl.className = 'coord-name';
+            nameEl.textContent = names[axis];
+            meta.appendChild(nameEl);
+          }
+          card.appendChild(meta);
+
+          const valEl = document.createElement('div');
+          valEl.className = 'coord-val';
+          valEl.textContent = Number(value).toFixed(3) + ' мм';
+          card.appendChild(valEl);
+
+          box.appendChild(card);
+        }
+        if (!box.childElementCount) {
+          const empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'Нет данных';
+          box.appendChild(empty);
+        }
+      } catch {
+        box.replaceChildren();
+        const empty = document.createElement('div');
+        empty.className = 'empty';
+        empty.textContent = 'Нет данных';
+        box.appendChild(empty);
+      } finally {
+        polling = false;
+      }
+    }
+    poll();
+    setInterval(poll, 500);
+  </script>
+</body>
+</html>

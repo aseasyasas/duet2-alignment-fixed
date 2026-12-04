@@ -1,0 +1,154 @@
+{
+  "board": {
+    "ip": "192.168.1.100",
+    "password": "",
+    "mock": true,
+    "allow_raw_gcode": false,
+    "bind_host": "127.0.0.1",
+    "port": 5000,
+    "debug": false
+  },
+  "saved_boards": [],
+  "axes": [
+    {
+      "letter": "X",
+      "name": "Зеркало внутри камеры",
+      "step_angle_deg": 1.8,
+      "microstepping": 16,
+      "screw_lead_mm": 2.0,
+      "steps_per_mm": 1600.0,
+      "current_mA": 600.0,
+      "speed_mm_min": 300.0,
+      "acceleration_mm_s2": 25.0,
+      "jerk_mm_min": 12.0,
+      "max_step_mm": 1.0,
+      "allow_absolute": true,
+      "require_homed": true,
+      "has_endstop": false,
+      "steps": [
+        {
+          "plus": 0.01,
+          "minus": 0.01
+        },
+        {
+          "plus": 0.05,
+          "minus": 0.05
+        },
+        {
+          "plus": 0.1,
+          "minus": 0.1
+        },
+        {
+          "plus": 0.25,
+          "minus": 0.25
+        },
+        {
+          "plus": 0.5,
+          "minus": 0.5
+        },
+        {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      ]
+    },
+    {
+      "letter": "Y",
+      "name": "Диафрагма",
+      "step_angle_deg": 1.8,
+      "microstepping": 16,
+      "screw_lead_mm": 2.0,
+      "steps_per_mm": 1600.0,
+      "current_mA": 600.0,
+      "speed_mm_min": 300.0,
+      "acceleration_mm_s2": 25.0,
+      "jerk_mm_min": 12.0,
+      "max_step_mm": 1.0,
+      "allow_absolute": true,
+      "require_homed": true,
+      "has_endstop": false,
+      "steps": [
+        {
+          "plus": 0.01,
+          "minus": 0.01
+        },
+        {
+          "plus": 0.05,
+          "minus": 0.05
+        },
+        {
+          "plus": 0.1,
+          "minus": 0.1
+        },
+        {
+          "plus": 0.25,
+          "minus": 0.25
+        },
+        {
+          "plus": 0.5,
+          "minus": 0.5
+        },
+        {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      ]
+    },
+    {
+      "letter": "Z",
+      "name": "Фокус",
+      "step_angle_deg": 1.8,
+      "microstepping": 16,
+      "screw_lead_mm": 2.0,
+      "steps_per_mm": 1600.0,
+      "current_mA": 600.0,
+      "speed_mm_min": 300.0,
+      "acceleration_mm_s2": 25.0,
+      "jerk_mm_min": 12.0,
+      "max_step_mm": 1.0,
+      "allow_absolute": true,
+      "require_homed": true,
+      "has_endstop": false,
+      "steps": [
+        {
+          "plus": 0.01,
+          "minus": 0.01
+        },
+        {
+          "plus": 0.05,
+          "minus": 0.05
+        },
+        {
+          "plus": 0.1,
+          "minus": 0.1
+        },
+        {
+          "plus": 0.25,
+          "minus": 0.25
+        },
+        {
+          "plus": 0.5,
+          "minus": 0.5
+        },
+        {
+          "plus": 1.0,
+          "minus": 1.0
+        }
+      ]
+    }
+  ],
+  "defaults": {
+    "step_mm": 0.1,
+    "feedrate_mm_min": 120.0,
+    "macro_feedrate_mm_min": 120.0,
+    "homing_feedrate_mm_min": 120.0,
+    "require_homed_before_motion": true,
+    "allow_unverified_homing": false,
+    "confirm_macros": true,
+    "home_position": {
+      "X": 0.0,
+      "Z": 0.0,
+      "Y": 0.0
+    }
+  }
+}
